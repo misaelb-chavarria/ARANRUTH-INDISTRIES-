@@ -10,11 +10,80 @@
   <meta property="og:title" content="Newsroom — Aranruth Industries" />
   <meta property="og:description" content="Field reports and exercise results. What our systems did, on which range, with which units." />
   <meta property="og:url" content="https://aranruthindustries.com/newsroom.html" />
-  <meta property="og:image" content="https://aranruthindustries.com/assets/img/og-image.jpg" />
+  <meta property="og:image" content="https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2604/9634489/1000w_q95.jpg" />
+  <meta property="og:image:secure_url" content="https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2604/9634489/1000w_q95.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1000" />
+  <meta property="og:image:height" content="667" />
+  <meta property="og:image:alt" content="U.S. Army 2d Cavalry Regiment personnel preparing counter-UAS and electronic-warfare equipment during Project Flytrap 5.0 in Vilseck, Germany." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2604/9634489/1000w_q95.jpg" />
   <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
   <link rel="stylesheet" href="assets/css/aranruth.css" />
+  <style>
+    /* Newsroom image resilience: keep the editorial frame clean if both sources fail. */
+    .field .field-image-fallback {
+      display: none;
+      box-sizing: border-box;
+      width: 100%;
+      min-height: clamp(260px, 42vw, 460px);
+      align-items: center;
+      padding: clamp(24px, 5vw, 52px);
+      border: 1px solid rgba(220, 230, 236, .16);
+      color: #e8ecef;
+      background-color: #080b0e;
+      background-image:
+        linear-gradient(rgba(220,230,236,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(220,230,236,.035) 1px, transparent 1px),
+        radial-gradient(ellipse at 78% 20%, rgba(45,114,255,.12), transparent 48%);
+      background-size: 36px 36px, 36px 36px, auto;
+    }
+    .field .field-image-fallback small {
+      display: block;
+      margin-bottom: 12px;
+      color: #6e9cff;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .field .field-image-fallback strong {
+      display: block;
+      max-width: 520px;
+      font-size: clamp(22px, 4vw, 36px);
+      line-height: 1.02;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+    .field .field-image-fallback p {
+      max-width: 520px;
+      margin: 14px 0 0;
+      color: #9da7ae;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .field.image-unavailable > img { display: none !important; }
+    .field.image-unavailable > .field-image-fallback { display: flex; }
+    .field figcaption a { color: inherit; text-decoration: underline; text-decoration-color: rgba(110,156,255,.55); text-underline-offset: 3px; }
+    .field figcaption a:hover { color: #6e9cff; }
+  </style>
+  <script>
+    // Register before the image is parsed so even an immediate CDN failure is caught.
+    document.addEventListener('error', function (event) {
+      var image = event.target;
+      if (!image || image.tagName !== 'IMG' || !image.hasAttribute('data-newsroom-image')) return;
+
+      if (image.dataset.fallbackAttempted !== 'true' && image.dataset.fallbackSrc) {
+        image.dataset.fallbackAttempted = 'true';
+        image.src = image.dataset.fallbackSrc;
+        return;
+      }
+
+      var figure = image.closest('.field');
+      if (figure) figure.classList.add('image-unavailable');
+    }, true);
+  </script>
 <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
 <body>
@@ -57,8 +126,28 @@
   <section class="sec">
     <div class="wrap">
       <figure class="field" style="max-width:760px">
-        <img src="assets/img/newsroom-page.jpg" alt="Cavalry crew operating drone and counter-drone equipment during Project Flytrap field training" loading="lazy" />
-        <figcaption><span>PROJECT FLYTAP FIELD SERIAL // CAVALRY CREW</span><span>EXERCISE REFERENCE</span></figcaption>
+        <img
+          data-newsroom-image
+          data-fallback-src="https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2607/9817527/1000w_q95.jpg"
+          src="https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2604/9634489/1000w_q95.jpg"
+          alt="U.S. Army 2d Cavalry Regiment personnel assembling a ground control station and counter-unmanned aircraft equipment for Project Flytrap 5.0 in Vilseck, Germany."
+          width="1000"
+          height="667"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="field-image-fallback" role="status" aria-live="polite">
+          <div>
+            <small>NEWSROOM / FIELD IMAGE</small>
+            <strong>Field imagery temporarily unavailable.</strong>
+            <p>The image service did not respond. The report and release archive remain available.</p>
+          </div>
+        </div>
+        <figcaption>
+          <span>PROJECT FLYTRAP 5.0 // 2D CAVALRY REGIMENT</span>
+          <span><a href="https://www.dvidshub.net/image/9634489/2d-cavalry-regiment-prepares-flytrap-50" target="_blank" rel="noopener noreferrer">U.S. ARMY PHOTO / SGT. ADDISON SHINN ↗</a></span>
+        </figcaption>
       </figure>
     </div>
   </section>
