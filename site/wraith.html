@@ -959,6 +959,9 @@ video.wraith-video-slot{
   margin-bottom:7px;
 }
 
+.wraith-house{display:flex;justify-content:space-between;gap:16px;padding:12px 24px;border-top:1px solid rgba(238,240,236,.13);color:#6a726e;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.wraith-house a{color:#c5ceca}
+.wraith-house a:hover{color:#d28d5a}
 .wraith-footer-meta strong{
   display:block;
   color:#aaa59b;
@@ -1717,10 +1720,10 @@ video.wraith-video-slot{
 
         <div class="wraith-captcha" id="wraith-captcha">
           <div class="wraith-captcha-head">
-            <span>TACTICAL SECURITY VERIFICATION // MIL-STD CHALLENGE</span>
-            <span id="wraith-captcha-refresh" role="button" tabindex="0">[ REGENERATE HASH ]</span>
+            <span>HUMAN CHECK</span>
+            <span id="wraith-captcha-refresh" role="button" tabindex="0">[ NEW ]</span>
           </div>
-          <div class="wraith-captcha-question" id="wraith-captcha-question">LOADING HASH CHALLENGE...</div>
+          <div class="wraith-captcha-question" id="wraith-captcha-question">2 + 2</div>
           <input id="wraith-captcha-input" name="captcha" type="text" placeholder="ENTER ANSWER" autocomplete="off" required>
         </div>
 
@@ -1847,6 +1850,7 @@ video.wraith-video-slot{
       <div class="wraith-footer-topic"><button type="button" data-wraith-panel="technology" aria-controls="wraith-panel-technology">FFT + FPGA PROCESSING</button></div>
       <div class="wraith-footer-topic"><button type="button" data-wraith-panel="access" aria-controls="wraith-panel-access">OPERATIONAL EMPLOYMENT</button></div>
     </div>
+    <div class="wraith-house"><a href="index.html">Aranruth Industries</a><span>Alder &amp; Stone Industries LLC</span></div>
   </footer>
 
 </div>
@@ -1865,17 +1869,10 @@ video.wraith-video-slot{
     let answer = '';
 
     function generate() {
-      const challenges = [
-        { q: 'SOLVE: 14 * 6 - 8 = ?', a: '76' },
-        { q: 'SOLVE: 32 + 45 - 12 = ?', a: '65' },
-        { q: 'HEX DECRYPT: 0x2A + 0x10 = ? (DECIMAL)', a: '58' },
-        { q: 'STANAG PROTOCOL CHECK: ENTER SUM OF 4 + 5 + 8 =', a: '17' },
-        { q: 'SOLVE: 64 / 4 + 19 = ?', a: '35' },
-        { q: 'CRYPTOGRAPHIC HASH CHECK: 9 * 9 - 13 =', a: '68' }
-      ];
-      const selected = challenges[Math.floor(Math.random() * challenges.length)];
-      wq.textContent = selected.q;
-      answer = selected.a;
+      const a = 2 + Math.floor(Math.random() * 8);
+      const b = 2 + Math.floor(Math.random() * 8);
+      wq.textContent = a + ' + ' + b;
+      answer = String(a + b);
       winput.value = '';
     }
 
@@ -1901,7 +1898,7 @@ video.wraith-video-slot{
         return;
       }
       if (userCaptcha !== answer) {
-        wstatus.textContent = 'SECURITY ERROR: TACTICAL CAPTCHA VERIFICATION FAILED. RE-ENTER HASH.';
+        wstatus.textContent = 'CHECK FAILED. ENTER THE SUM AND SUBMIT AGAIN.';
         wstatus.classList.add('visible', 'err');
         generate();
         return;

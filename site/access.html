@@ -147,10 +147,10 @@
         </div>
         <div class="captcha-box">
           <div class="cb-k">
-            <span>TACTICAL SECURITY VERIFICATION // MIL-STD CHALLENGE</span>
-            <span id="captchaRefresh">[ REGENERATE HASH ]</span>
+            <span>HUMAN CHECK</span>
+            <span id="captchaRefresh">[ NEW ]</span>
           </div>
-          <div class="cb-q" id="captchaQuestion">LOADING HASH CHALLENGE...</div>
+          <div class="cb-q" id="captchaQuestion">2 + 2</div>
           <input id="af-captcha" name="captcha" type="text" placeholder="ENTER ANSWER" autocomplete="off" required />
         </div>
         <div class="form-status" id="formStatus" role="status"></div>
@@ -198,7 +198,7 @@
         <a href="mailto:careers@aranruth.com"><span class="sub">Careers</span>careers@aranruth.com</a>
       </div>
     </div>
-    <div class="legal"><span>© 2026 ARANRUTH INDUSTRIES</span><span>RESTRICTED ACCESS</span></div>
+    <div class="legal"><span>© 2026 ARANRUTH INDUSTRIES</span><span>ALDER &amp; STONE INDUSTRIES LLC</span></div>
   </footer>
 
   <script src="assets/js/ui.js"></script>
@@ -215,17 +215,10 @@
       let answer = "";
 
       function generate() {
-        const challenges = [
-          { q: "SOLVE: 14 * 6 - 8 = ?", a: "76" },
-          { q: "SOLVE: 32 + 45 - 12 = ?", a: "65" },
-          { q: "HEX DECRYPT: 0x2A + 0x10 = ? (DECIMAL)", a: "58" },
-          { q: "STANAG PROTOCOL CHECK: ENTER SUM OF 4 + 5 + 8 =", a: "17" },
-          { q: "SOLVE: 64 / 4 + 19 = ?", a: "35" },
-          { q: "CRYPTOGRAPHIC HASH CHECK: 9 * 9 - 13 =", a: "68" }
-        ];
-        const selected = challenges[Math.floor(Math.random() * challenges.length)];
-        q.textContent = selected.q;
-        answer = selected.a;
+        const a = 2 + Math.floor(Math.random() * 8);
+        const b = 2 + Math.floor(Math.random() * 8);
+        q.textContent = a + " + " + b;
+        answer = String(a + b);
         input.value = "";
       }
 
@@ -246,7 +239,7 @@
           return;
         }
         if (userCaptcha !== answer) {
-          status.textContent = "SECURITY ERROR: TACTICAL CAPTCHA VERIFICATION FAILED. RE-ENTER HASH.";
+          status.textContent = "CHECK FAILED. ENTER THE SUM AND SUBMIT AGAIN.";
           status.classList.add("show", "err");
           generate();
           return;

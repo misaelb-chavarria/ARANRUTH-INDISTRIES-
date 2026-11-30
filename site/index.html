@@ -1432,7 +1432,7 @@ section.sec.tight { padding: 56px 22px; }
         <h2 class="sec" id="about-h">Founded for the threats that arrived early.</h2>
         <div class="prose">
           <p>Aranruth Industries was founded to solve the most critical national security challenges of the 21st century. We design, build, and deploy next-generation defense technology to protect sovereign borders, safeguard citizens, and guarantee geopolitical stability.</p>
-          <p>We don't build software platforms to optimize algorithms; we build mission-critical technology for a safer world. By empowering governments with unmatched situational awareness and hardware integration, we turn advanced engineering into the ultimate tool for deterrence and peace.</p>
+          <p>Aranruth Industries is the operating name of Alder &amp; Stone Industries LLC. The company builds fielded hardware — sensing, denial, and spectrum control — for government and defense programs. Recent external engagement: IDEX, Abu Dhabi.</p>
           <p>We are a company of engineers, builders, and technologists. Founded by a new generation of innovators, Aranruth Industries bridges the gap between rapid technological breakthroughs and legacy defense infrastructure. Our youth is our competitive edge: we move faster, adapt to modern threats in real-time, and reject the slow bureaucracy of traditional procurement. We deliver hard, precise technology for environments where failure is not an option.</p>
           <p style="margin-top:1.4em"><a class="btn-line" href="about.html">Full company dossier
             <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></span>
@@ -1584,10 +1584,10 @@ section.sec.tight { padding: 56px 22px; }
         </div>
         <div class="captcha-box">
           <div class="cb-k">
-            <span>TACTICAL SECURITY VERIFICATION // MIL-STD CHALLENGE</span>
-            <span id="captchaRefresh">[ REGENERATE HASH ]</span>
+            <span>HUMAN CHECK</span>
+            <span id="captchaRefresh">[ NEW ]</span>
           </div>
-          <div class="cb-q" id="captchaQuestion">LOADING HASH CHALLENGE...</div>
+          <div class="cb-q" id="captchaQuestion">2 + 2</div>
           <input id="af-captcha" name="captcha" type="text" placeholder="ENTER ANSWER" autocomplete="off" required />
         </div>
         <div class="form-status" id="formStatus" role="status"></div>
@@ -1649,7 +1649,7 @@ section.sec.tight { padding: 56px 22px; }
         <span style="opacity:0.4;margin:0 6px">·</span>
         <a href="terms.html" style="color:inherit;text-decoration:none;opacity:0.85">Terms &amp; IP</a>
         <span style="opacity:0.4;margin:0 6px">·</span>
-        RESTRICTED ACCESS
+        ALDER &amp; STONE INDUSTRIES LLC
       </span>
     </div>
   </footer>
@@ -1790,17 +1790,10 @@ section.sec.tight { padding: 56px 22px; }
       let answer = "";
 
       function generate() {
-        const challenges = [
-          { q: "SOLVE: 14 * 6 - 8 = ?", a: "76" },
-          { q: "SOLVE: 32 + 45 - 12 = ?", a: "65" },
-          { q: "HEX DECRYPT: 0x2A + 0x10 = ? (DECIMAL)", a: "58" },
-          { q: "STANAG PROTOCOL CHECK: ENTER SUM OF 4 + 5 + 8 =", a: "17" },
-          { q: "SOLVE: 64 / 4 + 19 = ?", a: "35" },
-          { q: "CRYPTOGRAPHIC HASH CHECK: 9 * 9 - 13 =", a: "68" }
-        ];
-        const selected = challenges[Math.floor(Math.random() * challenges.length)];
-        q.textContent = selected.q;
-        answer = selected.a;
+        const a = 2 + Math.floor(Math.random() * 8);
+        const b = 2 + Math.floor(Math.random() * 8);
+        q.textContent = a + " + " + b;
+        answer = String(a + b);
         input.value = "";
       }
 
@@ -1821,7 +1814,7 @@ section.sec.tight { padding: 56px 22px; }
           return;
         }
         if (userCaptcha !== answer) {
-          status.textContent = "SECURITY ERROR: TACTICAL CAPTCHA VERIFICATION FAILED. RE-ENTER HASH.";
+          status.textContent = "CHECK FAILED. ENTER THE SUM AND SUBMIT AGAIN.";
           status.classList.add("show", "err");
           generate();
           return;
